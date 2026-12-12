@@ -5,7 +5,7 @@ USE your_database_name;
 GO  
 
 
-/*	Query 1 – Short Upcoming Bookings (2 marks)
+/*	Query 1 â€“ Short Upcoming Bookings (2 marks)
 	Write a query that selects the booking ID, start date/time, booking duration (minutes), building 
 	name, room name/number, and booking status name of 
 	all upcoming bookings (i.e. bookings with a start date/time in the future) that:
@@ -34,7 +34,7 @@ ORDER BY b.start_datetime;
 
 
 
-/*	Query 2 – Most Active Users (2 marks)
+/*	Query 2 â€“ Most Active Users (2 marks)
 	Write a query that selects the library user ID, the total number of bookings they have requested, 
 	and the average booking duration for the top three library users (those who have requested the highest number of bookings).
 
@@ -54,17 +54,17 @@ ORDER BY total_bookings DESC;
 
 
 
-/*	Query 3 – Formatted Booking Details (2 marks)
+/*	Query 3 â€“ Formatted Booking Details (2 marks)
 	Write a query that selects three columns of concatenated information about bookings, as pictured below. 
 	
 	Order the results by the booking duration in descending order.
 	
 	Your query must return the following three columns (use column aliases as appropriate):
-		1. Booking Summary – formatted as:
+		1. Booking Summary â€“ formatted as:
 		Booking <booking_id>: <status_name> (<duration_minutes> mins)
-		2. When & Where – formatted as:
+		2. When & Where â€“ formatted as:
 		<start_datetime> - <building_name> Room <room_name>
-		3. Requested By – formatted as:
+		3. Requested By â€“ formatted as:
 		<user_full_name> )
 */
 
@@ -88,10 +88,10 @@ FROM booking_details_view
 ORDER BY booking_duration DESC;
 
 
-/*	Query 4 – Invalid Approval Records (3 marks)
+/*	Query 4 â€“ Invalid Approval Records (3 marks)
 	Write a query that selects the booking ID, start date/time, status name, approved date/time, and the
 	full name (first name + last name) of the approving staff member for any bookings where the approval
-	details are inconsistent with the booking’s status.
+	details are inconsistent with the bookingâ€™s status.
 
 	Include any booking where either of the following is true:
 		* The booking status is "Approved" but approval details are missing 
@@ -131,7 +131,7 @@ ORDER BY status_name
 	  
 
 
-/*	Query 5 – Room Type Booking Summary (3 marks)
+/*	Query 5 â€“ Room Type Booking Summary (3 marks)
 	Write a query that selects the following details for each room type defined in the system:
 		* The room type name.
 		* The total number of rooms of that room type.
@@ -163,7 +163,7 @@ ORDER BY total_miniutes_booking
 
 
 
-/*	Query 6 – Longer than Average Notes (3 marks)
+/*	Query 6 â€“ Longer than Average Notes (3 marks)
 	Write a query that selects:
 		* the note ID, note date/time, note content, the note length (number of characters in the note content), and 
 		* the full name (first name + last name) of the staff member who wrote the note, 
@@ -191,7 +191,7 @@ ORDER BY note_length DESC;
 
 
 
-/*	Query 7 – Room Utilisation Statistics (4 marks)
+/*	Query 7 â€“ Room Utilisation Statistics (4 marks)
 	Write a query that selects the following information about each room:
 		* Building name and room name/number, concatenated as pictured below
 			(e.g., Reid Library - Room 2.14)
@@ -229,7 +229,7 @@ GROUP BY
 ORDER BY total_miniutes_booked;
 
 
-/*	Query 8 – High-Intervention Bookings (4 marks)
+/*	Query 8 â€“ High-Intervention Bookings (4 marks)
 	Write a query that selects the following details of bookings:
 		* The booking ID, purpose, start date/time, and booking duration (minutes)
 		* The booking status name
@@ -258,14 +258,14 @@ SELECT bdv.booking_id,
 FROM booking_details_view AS bdv
 INNER JOIN count_booking_notes_view AS cbnv 
 ON bdv.booking_id=cbnv.booking_id
-WHERE cbnv.note_count>0
+WHERE cbnv.note_count>=2
 AND bdv.status_name IN ('Pending', 'Approved')
 ORDER BY cbnv.note_count DESC,
          bdv.start_datetime DESC;
 
 
 
-/*	Query 9 – Staff Statistics (4 marks)
+/*	Query 9 â€“ Staff Statistics (4 marks)
 	Write a query that selects the staff ID, full name (first name and last name concatenated with a space), as well as:
 		* the number of bookings they have created
 		* the number of bookings they have approved
@@ -274,7 +274,7 @@ ORDER BY cbnv.note_count DESC,
 	Ensure that all staff members are included in the results,
 	even if they have not created or approved any bookings and have not written any notes.
 
-	Order by the staff member’s last name in ascending order.
+	Order by the staff memberâ€™s last name in ascending order.
 */
 
 -- Write Query 9 here
